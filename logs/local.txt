@@ -1,0 +1,95 @@
+Исходный сервер
+
+01  initialize
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 17:42:17 GMT
+server: uvicorn
+content-type: application/json
+content-length: 275
+
+{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}
+
+02  notifications/initialized
+HTTP/1.1 202 Accepted
+date: Sun, 20 Dec 2026 17:43:37 GMT
+server: uvicorn
+content-type: application/json
+content-length: 0
+
+
+
+03  tools/list
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 17:43:44 GMT
+server: uvicorn
+content-type: application/json
+content-length: 334
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}}]}}
+
+04  tools/call ping
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 17:43:49 GMT
+server: uvicorn
+content-type: application/json
+content-length: 131
+
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"pong","type":"text"}],"isError":false,"structuredContent":{"result":"pong"}}}
+Сервер после регистрации поиска
+
+05  unittest
+test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
+test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok
+test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok
+test_ping (test_ping.PingTests.test_ping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+
+06  initialize
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 17:48:12 GMT
+server: uvicorn
+content-type: application/json
+content-length: 275
+
+{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}
+
+07  notifications/initialized
+HTTP/1.1 202 Accepted
+date: Sun, 20 Dec 2026 17:48:21 GMT
+server: uvicorn
+content-type: application/json
+content-length: 0
+
+
+
+08  tools/list
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 17:48:25 GMT
+server: uvicorn
+content-type: application/json
+content-length: 767
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
+
+09  tools/call orbit
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 17:48:29 GMT
+server: uvicorn
+content-type: application/json
+content-length: 135
+
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
+
+10  tools/call ORBIT
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 17:48:32 GMT
+server: uvicorn
+content-type: application/json
+content-length: 175
+
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}

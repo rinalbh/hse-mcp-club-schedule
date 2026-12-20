@@ -1,0 +1,53 @@
+fhmi78k85mt2300iqqne
+CONTAINER ID   IMAGE           COMMAND                  CREATED         STATUS         PORTS                      NAMES
+89408d24242d   basyrov-hw5:1   "python server.py --…"   2 minutes ago   Up 2 minutes   127.0.0.1:8000->8000/tcp   basyrov-hw5
+89408d24242da029975c80a65f551f998a81a8cae73dd3843da574f476fc49ce running 2026-12-20T18:18:58.61124115Z
+
+HEALTH CHECK
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:21:33 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+
+{"status":"ok"}
+INITIALIZE
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:21:33 GMT
+server: uvicorn
+content-type: application/json
+content-length: 275
+
+{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}
+INITIALIZED
+HTTP/1.1 202 Accepted
+date: Sun, 20 Dec 2026 18:21:33 GMT
+server: uvicorn
+content-type: application/json
+content-length: 0
+
+
+TOOLS LIST
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:21:33 GMT
+server: uvicorn
+content-type: application/json
+content-length: 767
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
+SEARCH orbit
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:21:33 GMT
+server: uvicorn
+content-type: application/json
+content-length: 135
+
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
+SEARCH ORBIT
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 18:21:33 GMT
+server: uvicorn
+content-type: application/json
+content-length: 175
+
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}

@@ -1,0 +1,45 @@
+Клиент: Python MCP SDK
+Модель: Alice AI Flash
+Подключение: SSH, Streamable HTTP
+Инструменты: [
+  {
+    "type": "function",
+    "function": {
+      "name": "lookup_club_room",
+      "description": "Найти аудиторию клуба по точному идентификатору",
+      "parameters": {
+        "properties": {
+          "club_id": {
+            "title": "Club Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "club_id"
+        ],
+        "type": "object",
+        "title": "lookup_club_roomArguments"
+      }
+    }
+  }
+]
+Пользователь: Где встречается клуб с идентификатором orbit?
+Вызванный инструмент: lookup_club_room
+Аргументы: {"club_id": "orbit"}
+Результат MCP: {
+  "_meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "Б-204",
+      "annotations": null,
+      "_meta": null
+    }
+  ],
+  "structuredContent": {
+    "result": "Б-204"
+  },
+  "isError": false,
+  "resultType": "complete"
+}
+Алиса:  Клуб с идентификатором orbit встречается в аудитории Б-204.
